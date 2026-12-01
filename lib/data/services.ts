@@ -12,6 +12,7 @@ import {
   Package,
   ScrollText,
 } from 'lucide-react'
+import { MusicPromotionIcon } from '@/components/icons/music-promotion-icon'
 
 export type ServicePackage = {
   name: string
@@ -167,7 +168,7 @@ export const services: Service[] = [
     title: 'ARTIST MANAGEMENT & MUSIC PROMOTION SERVICES',
     inquiryLabel: 'Artist Management & Music Promotion Services',
     category: 'Digital Marketing and Promotion',
-    icon: MessagesSquare,
+    icon: MusicPromotionIcon,
     image: '/images/services/artist-management-service-card-1376x768.png',
     shortDescription:
       'Are you an upcoming or independent artist looking to grow your music career? I provide professional artist management and music support services to help you build your brand, distribute your music, reach new audiences and establish a professional presence in the music industry.',
