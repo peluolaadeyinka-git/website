@@ -168,7 +168,7 @@ export const services: Service[] = [
     inquiryLabel: 'Artist Management & Music Promotion Services',
     category: 'Digital Marketing and Promotion',
     icon: MessagesSquare,
-    image: '/images/services/digital-marketing-strategy.png',
+    image: '/images/services/artist-management-service-card-1376x768.png',
     shortDescription:
       'Are you an upcoming or independent artist looking to grow your music career? I provide professional artist management and music support services to help you build your brand, distribute your music, reach new audiences and establish a professional presence in the music industry.',
     startingPrice: '₦35,000/month',
