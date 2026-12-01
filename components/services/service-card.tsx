@@ -19,7 +19,7 @@ export function ServiceCard({ service }: { service: Service }) {
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute top-4 left-4 flex size-11 items-center justify-center rounded-xl border border-white/20 bg-navy/60 text-white backdrop-blur-md">
-          <Icon className="size-6" aria-hidden="true" />
+          <Icon className={service.iconSize ?? 'size-6'} aria-hidden="true" />
         </span>
         {reviewSummary.count > 0 ? (
           <span
