@@ -126,7 +126,7 @@ export default async function ServicePage({ params }: Params) {
                     </p>
                     {pkg.revenueSharing ? (
                       <span className="mt-3 inline-flex w-fit items-center rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
-                        Agreed revenue sharing included
+                        Agreed percentage of revenue sharing included
                       </span>
                     ) : null}
                     <ul className="mt-6 flex flex-col gap-2.5 text-sm">
