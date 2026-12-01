@@ -2,12 +2,13 @@
 
 import { useMemo, useState } from 'react'
 import { services } from '@/lib/data/services'
+import type { PricingCurrency } from '@/lib/pricing'
 import { cn } from '@/lib/utils'
 import { ServiceCard } from './service-card'
 
 const ALL = 'All Services'
 
-export function ServicesGrid() {
+export function ServicesGrid({ currency }: { currency: PricingCurrency }) {
   const [active, setActive] = useState<string>(ALL)
 
   const categories = useMemo(
@@ -44,7 +45,7 @@ export function ServicesGrid() {
       <ul className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3" aria-live="polite">
         {visible.map((service) => (
           <li key={service.slug} className="animate-in fade-in zoom-in-95 duration-500">
-            <ServiceCard service={service} />
+            <ServiceCard service={service} currency={currency} />
           </li>
         ))}
       </ul>

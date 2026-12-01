@@ -3,10 +3,12 @@ import Link from 'next/link'
 import { ArrowUpRight, MessageSquareText, Star } from 'lucide-react'
 import type { Service } from '@/lib/data/services'
 import { getTestimonialSummary } from '@/lib/data/testimonials'
+import { localizeService, type PricingCurrency } from '@/lib/pricing'
 
 const reviewSummary = getTestimonialSummary()
 
-export function ServiceCard({ service }: { service: Service }) {
+export function ServiceCard({ service, currency = 'USD' }: { service: Service; currency?: PricingCurrency }) {
+  const localizedService = localizeService(service, currency)
   const Icon = service.icon
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/10">
@@ -43,10 +45,10 @@ export function ServiceCard({ service }: { service: Service }) {
 
         <div className="mt-auto flex items-end justify-between gap-4 border-t pt-5">
           <div>
-            {service.startingPrice ? (
+            {localizedService.startingPrice ? (
               <>
                 <p className="text-xs text-muted-foreground">Starting at</p>
-                <p className="text-lg font-semibold">{service.startingPrice}</p>
+                <p className="text-lg font-semibold">{localizedService.startingPrice}</p>
               </>
             ) : (
               <p className="flex items-center gap-1.5 text-xs text-muted-foreground">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import type { LucideIcon } from 'lucide-react'
 import {
@@ -15,6 +16,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { getServiceBySlug, services, type ServiceSection } from '@/lib/data/services'
+import { getPricingCurrencyFromHeaders, localizeService } from '@/lib/pricing'
 import { getTestimonialSummary } from '@/lib/data/testimonials'
 import { siteConfig, whatsappLink } from '@/lib/site-config'
 import { PageHero } from '@/components/site/page-hero'
@@ -45,8 +47,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ServicePage({ params }: Params) {
   const { slug } = await params
-  const service = getServiceBySlug(slug)
-  if (!service) notFound()
+  const baseService = getServiceBySlug(slug)
+  if (!baseService) notFound()
+
+  const currency = getPricingCurrencyFromHeaders(await headers())
+  const service = localizeService(baseService, currency)
 
   const hireHref = `/?service=${service.slug}#contact`
   const related = services.filter((s) => s.slug !== service.slug).slice(0, 3)
@@ -238,7 +243,7 @@ export default async function ServicePage({ params }: Params) {
             <ul className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {related.map((s) => (
                 <li key={s.slug}>
-                  <ServiceCard service={s} />
+                  <ServiceCard service={s} currency={currency} />
                 </li>
               ))}
             </ul>

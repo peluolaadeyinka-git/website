@@ -18,6 +18,10 @@ export type ServicePackage = {
   price: string
   /** Optional secondary rate, e.g. a weekly alternative to the monthly price. */
   altPrice?: string
+  /** USD base rate used for non-Nigeria visitors. */
+  usdPrice?: string
+  /** Optional USD secondary rate corresponding to altPrice. */
+  usdAltPrice?: string
   /** Shows a small badge on packages that include revenue sharing. */
   revenueSharing?: boolean
   delivery: string
@@ -60,8 +64,10 @@ export type Service = {
   shortDescription: string
   /** Service overview paragraphs. */
   overview: string[]
-  /** e.g. '$50' — leave undefined until confirmed. */
+  /** e.g. '₦35,000/month' — leave undefined until confirmed. */
   startingPrice?: string
+  /** USD base rate used for non-Nigeria visitors. */
+  startingUsdPrice?: string
   /** e.g. '3–5 days' — leave undefined until confirmed. */
   deliveryTime?: string
   sections: ServiceSection[]
@@ -172,6 +178,7 @@ export const services: Service[] = [
     shortDescription:
       'Are you an upcoming or independent artist looking to grow your music career? I provide professional artist management and music support services to help you build your brand, distribute your music, reach new audiences and establish a professional presence in the music industry.',
     startingPrice: '₦35,000/month',
+    startingUsdPrice: '$60/month',
     deliveryTime: 'Weekly or monthly support',
     overview: [
       'You Make the Music. I Handle the Business Behind It.',
@@ -228,6 +235,8 @@ export const services: Service[] = [
         name: 'BASIC MANAGEMENT SUPPORT',
         price: '₦35,000/month',
         altPrice: '₦10,000/week',
+        usdPrice: '$60/month',
+        usdAltPrice: '$18/week',
         delivery: 'Monthly or weekly support',
         features: [
           'Music distribution and release setup.',
@@ -241,6 +250,8 @@ export const services: Service[] = [
         name: 'MID-LEVEL ARTIST MANAGEMENT',
         price: '₦85,000/month',
         altPrice: '₦24,000/week',
+        usdPrice: '$160/month',
+        usdAltPrice: '$45/week',
         revenueSharing: true,
         delivery: 'Monthly or weekly support',
         features: [
@@ -258,6 +269,8 @@ export const services: Service[] = [
         name: 'PREMIUM / FULL-SERVICE ARTIST MANAGEMENT',
         price: '₦150,000+/month',
         altPrice: '₦40,000/week',
+        usdPrice: '$300/month',
+        usdAltPrice: '$85/week',
         revenueSharing: true,
         delivery: 'Monthly or weekly support',
         features: [
