@@ -16,6 +16,8 @@ import {
 export type ServicePackage = {
   name: string
   price: string
+  /** Optional secondary rate, e.g. a weekly alternative to the monthly price. */
+  altPrice?: string
   delivery: string
   features: string[]
   /** Optional clarification shown below the feature list, e.g. exclusions. */
@@ -222,7 +224,8 @@ export const services: Service[] = [
     packages: [
       {
         name: 'BASIC MANAGEMENT SUPPORT',
-        price: '₦35,000/month | ₦10,000/week',
+        price: '₦35,000/month',
+        altPrice: '₦10,000/week',
         delivery: 'Monthly or weekly support',
         features: [
           'Music distribution and release setup.',
@@ -234,7 +237,8 @@ export const services: Service[] = [
       },
       {
         name: 'MID-LEVEL ARTIST MANAGEMENT',
-        price: '₦85,000/month | ₦24,000/week',
+        price: '₦85,000/month',
+        altPrice: '₦24,000/week',
         delivery: 'Monthly or weekly support',
         features: [
           'Everything in Basic.',
@@ -249,7 +253,8 @@ export const services: Service[] = [
       },
       {
         name: 'PREMIUM / FULL-SERVICE ARTIST MANAGEMENT',
-        price: '₦150,000+/month | ₦40,000/week',
+        price: '₦150,000+/month',
+        altPrice: '₦40,000/week',
         delivery: 'Monthly or weekly support',
         features: [
           'Everything in Mid-Level.',

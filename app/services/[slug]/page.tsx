@@ -101,12 +101,12 @@ export default async function ServicePage({ params }: Params) {
               {service.pricingTitle ?? 'Pricing and packages'}
             </SectionTitle>
             {service.packages.length > 0 ? (
-              <ul className="mt-6 grid gap-5 md:grid-cols-3">
+              <ul className="mt-6 grid gap-6 lg:grid-cols-3">
                 {service.packages.map((pkg) => (
                   <li
                     key={pkg.name}
                     className={cn(
-                      'relative flex flex-col rounded-3xl border bg-card p-6',
+                      'relative flex h-full flex-col rounded-3xl border bg-card p-6',
                       pkg.featured && 'border-primary shadow-xl shadow-primary/10 ring-1 ring-primary',
                     )}
                   >
@@ -115,13 +115,16 @@ export default async function ServicePage({ params }: Params) {
                         Most popular
                       </span>
                     ) : null}
-                    <h3 className="font-semibold">{pkg.name}</h3>
-                    <p className="mt-3 text-3xl font-semibold tracking-tight">{pkg.price}</p>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <h3 className="text-base leading-snug font-semibold">{pkg.name}</h3>
+                    <p className="mt-4 text-2xl font-semibold tracking-tight">{pkg.price}</p>
+                    {pkg.altPrice ? (
+                      <p className="mt-1 text-sm text-muted-foreground">or {pkg.altPrice}</p>
+                    ) : null}
+                    <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground">
                       <Clock className="size-3.5" aria-hidden="true" />
                       {pkg.delivery}
                     </p>
-                    <ul className={cn('mt-6 flex flex-col gap-2.5 text-sm', pkg.note ? 'mb-4' : 'mb-8')}>
+                    <ul className="mt-6 flex flex-col gap-2.5 text-sm">
                       {pkg.features.map((f) => (
                         <li key={f} className="flex items-start gap-2">
                           <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -130,14 +133,21 @@ export default async function ServicePage({ params }: Params) {
                       ))}
                     </ul>
                     {pkg.note ? (
-                      <p className="mb-8 flex items-start gap-2 rounded-xl bg-muted/60 p-3 text-xs leading-relaxed text-muted-foreground">
+                      <p className="mt-4 flex items-start gap-2 rounded-xl bg-muted/60 p-3 text-xs leading-relaxed text-muted-foreground">
                         <FileText className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
                         {pkg.note}
                       </p>
                     ) : null}
-                    <CtaLink href={hireHref} variant={pkg.featured ? 'primary' : 'outline'} className="mt-auto w-full">
-                      Choose {pkg.name}
-                    </CtaLink>
+                    <div className="mt-auto pt-6">
+                      <CtaLink
+                        href={hireHref}
+                        variant={pkg.featured ? 'primary' : 'outline'}
+                        aria-label={`Choose ${pkg.name}`}
+                        className="w-full"
+                      >
+                        Choose Package
+                      </CtaLink>
+                    </div>
                   </li>
                 ))}
               </ul>
