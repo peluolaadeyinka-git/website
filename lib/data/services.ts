@@ -18,6 +18,8 @@ export type ServicePackage = {
   price: string
   /** Optional secondary rate, e.g. a weekly alternative to the monthly price. */
   altPrice?: string
+  /** Shows a small badge on packages that include revenue sharing. */
+  revenueSharing?: boolean
   delivery: string
   features: string[]
   /** Optional clarification shown below the feature list, e.g. exclusions. */
@@ -239,6 +241,7 @@ export const services: Service[] = [
         name: 'MID-LEVEL ARTIST MANAGEMENT',
         price: '₦85,000/month',
         altPrice: '₦24,000/week',
+        revenueSharing: true,
         delivery: 'Monthly or weekly support',
         features: [
           'Everything in Basic.',
@@ -255,6 +258,7 @@ export const services: Service[] = [
         name: 'PREMIUM / FULL-SERVICE ARTIST MANAGEMENT',
         price: '₦150,000+/month',
         altPrice: '₦40,000/week',
+        revenueSharing: true,
         delivery: 'Monthly or weekly support',
         features: [
           'Everything in Mid-Level.',

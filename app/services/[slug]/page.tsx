@@ -124,6 +124,11 @@ export default async function ServicePage({ params }: Params) {
                       <Clock className="size-3.5" aria-hidden="true" />
                       {pkg.delivery}
                     </p>
+                    {pkg.revenueSharing ? (
+                      <span className="mt-3 inline-flex w-fit items-center rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
+                        Agreed revenue sharing included
+                      </span>
+                    ) : null}
                     <ul className="mt-6 flex flex-col gap-2.5 text-sm">
                       {pkg.features.map((f) => (
                         <li key={f} className="flex items-start gap-2">
