@@ -23,10 +23,17 @@ export type ServicePackage = {
   featured?: boolean
 }
 
+export type ServiceComparison = {
+  service: string
+  basic: string
+  midLevel: string
+  premium: string
+}
+
 /**
  * A content block on the service detail page.
- * Provide `body` (paragraph) and/or `items` (bullet list).
- * Leave both empty and the section shows a "details coming soon" placeholder.
+ * Provide `body` (paragraph), `items` (bullet list), and/or `comparison` (package table).
+ * Leave all empty and the section shows a "details coming soon" placeholder.
  */
 export type ServiceSection = {
   id: string
@@ -34,6 +41,8 @@ export type ServiceSection = {
   icon: LucideIcon
   body?: string
   items?: string[]
+  /** Optional package comparison table rendered below the section content. */
+  comparison?: ServiceComparison[]
 }
 
 export type Service = {
@@ -180,6 +189,32 @@ export const services: Service[] = [
           'Artist Linktree and smart music link setup.',
           'Artist EPK creation and professional branding.',
           'General artist management and career development.',
+        ],
+        comparison: [
+          { service: 'Music distribution', basic: '✓', midLevel: '✓', premium: '✓' },
+          { service: 'Music release setup and scheduling', basic: '✓', midLevel: '✓', premium: '✓' },
+          { service: 'Music upload and publishing assistance', basic: '✓', midLevel: '✓', premium: '✓' },
+          { service: 'Artist social media account setup', basic: '✓', midLevel: '✓', premium: '✓' },
+          { service: 'Basic release coordination and technical support', basic: '✓', midLevel: '✓', premium: '✓' },
+          { service: 'Album and single artwork design', basic: '—', midLevel: '✓', premium: '✓' },
+          { service: 'Promotional banners and graphics design', basic: '—', midLevel: '✓', premium: '✓' },
+          { service: 'Social media management', basic: '—', midLevel: '✓', premium: '✓' },
+          { service: 'Social media content planning and creation', basic: '—', midLevel: '✓', premium: '✓' },
+          { service: 'Paid advertising management', basic: '—', midLevel: '✓', premium: '✓' },
+          { service: 'Lyrics submission and synchronisation', basic: '—', midLevel: '✓', premium: '✓' },
+          { service: 'Linktree / smart music links', basic: '—', midLevel: '✓', premium: '✓' },
+          { service: 'Music release promotion and coordination', basic: '—', midLevel: '✓', premium: '✓' },
+          { service: 'Playlist pitching and placement', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Full artist EPK creation', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Artist biography writing', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Spotify for Artists setup and profile management assistance', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'YouTube and Vevo distribution assistance', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Music video promotion', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Artist branding and positioning', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Career strategy and professional guidance', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Business development and partnerships', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Collaborations and booking opportunities', basic: '—', midLevel: '—', premium: '✓' },
+          { service: 'Career coordination and professional representation', basic: '—', midLevel: '—', premium: '✓' },
         ],
       },
     ],

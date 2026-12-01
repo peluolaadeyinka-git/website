@@ -248,7 +248,8 @@ function SectionTitle({ id, icon: Icon, children }: { id: string; icon: LucideIc
 function DetailSection({ section }: { section: ServiceSection }) {
   const titleId = `${section.id}-title`
   const hasItems = section.items && section.items.length > 0
-  const isEmpty = !section.body && !hasItems
+  const hasComparison = section.comparison && section.comparison.length > 0
+  const isEmpty = !section.body && !hasItems && !hasComparison
 
   return (
     <section id={section.id} aria-labelledby={titleId} className="scroll-mt-24">
@@ -269,7 +270,41 @@ function DetailSection({ section }: { section: ServiceSection }) {
           ))}
         </ul>
       ) : null}
+      {hasComparison ? (
+        <div className="mt-8 overflow-x-auto rounded-3xl border bg-card">
+          <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+            <caption className="sr-only">Service comparison by package</caption>
+            <thead>
+              <tr className="border-b bg-muted/60">
+                <th scope="col" className="px-5 py-4 font-semibold">Service</th>
+                <th scope="col" className="px-4 py-4 text-center font-semibold">Basic</th>
+                <th scope="col" className="px-4 py-4 text-center font-semibold">Mid-Level</th>
+                <th scope="col" className="px-4 py-4 text-center font-semibold">Premium</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {section.comparison!.map((row) => (
+                <tr key={row.service}>
+                  <th scope="row" className="px-5 py-3 font-normal">{row.service}</th>
+                  <ComparisonCell value={row.basic} />
+                  <ComparisonCell value={row.midLevel} />
+                  <ComparisonCell value={row.premium} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
     </section>
+  )
+}
+
+function ComparisonCell({ value }: { value: string }) {
+  const included = value === '✓'
+  return (
+    <td className={cn('px-4 py-3 text-center font-medium', included ? 'text-primary' : 'text-muted-foreground')}>
+      <span aria-label={included ? 'Included' : 'Not included'}>{value}</span>
+    </td>
   )
 }
 
