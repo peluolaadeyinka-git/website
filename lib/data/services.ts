@@ -174,7 +174,7 @@ export const services: Service[] = [
           'Album artwork, promotional banners and graphic design.',
           'Artist social media setup and management.',
           'Music advertising and promotional campaigns.',
-          'Music video promotion and YouTube/Vevo distribution assistance.',
+          'Music video distribution and promotion assistance.',
           'Playlist pitching and placement submissions.',
           'Lyrics submission and synchronisation.',
           'Artist Linktree and smart music link setup.',
