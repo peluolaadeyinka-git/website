@@ -18,6 +18,8 @@ export type ServicePackage = {
   price: string
   delivery: string
   features: string[]
+  /** Optional clarification shown below the feature list, e.g. exclusions. */
+  note?: string
   featured?: boolean
 }
 
@@ -50,8 +52,14 @@ export type Service = {
   /** e.g. '3–5 days' — leave undefined until confirmed. */
   deliveryTime?: string
   sections: ServiceSection[]
+  /** Optional heading override for the pricing section. */
+  pricingTitle?: string
   /** Leave empty until pricing is confirmed. */
   packages: ServicePackage[]
+  /** Optional note shown after the pricing section. */
+  pricingNote?: string
+  /** Sections rendered after pricing, e.g. terms and closing calls to action. */
+  afterPricingSections?: ServiceSection[]
   /** Leave empty until FAQs are written. */
   faqs: { question: string; answer: string }[]
 }
@@ -149,79 +157,124 @@ export const services: Service[] = [
     icon: MessagesSquare,
     image: '/images/services/digital-marketing-strategy.png',
     shortDescription:
-      'Practical artist management and music promotion support to help musicians and creators present their work professionally, reach the right audience, and stay organised across digital channels.',
+      'Are you an upcoming or independent artist looking to grow your music career? I provide professional artist management and music support services to help you build your brand, distribute your music, reach new audiences and establish a professional presence in the music industry.',
+    startingPrice: '₦35,000/month',
+    deliveryTime: 'Weekly or monthly support',
     overview: [
-      'I help artists and music creators manage the work around their music while promoting their releases to relevant online audiences. This includes coordinating release tasks, organising promotional content, and supporting communication across digital and streaming platforms.',
-      'Every artist and release is different. I take time to understand your goals, audience, and available materials, then put together a practical approach that fits your schedule and budget.',
+      'You Make the Music. I Handle the Business Behind It.',
+      'Are you an upcoming or independent artist looking to grow your music career? I provide professional artist management and music support services to help you build your brand, distribute your music, reach new audiences and establish a professional presence in the music industry.',
     ],
     sections: [
       {
-        id: 'artist-management',
-        title: 'Artist management support',
-        icon: CalendarClock,
+        id: 'services',
+        title: 'My services include:',
+        icon: ListChecks,
         items: [
-          'Plan and coordinate release tasks and deadlines.',
-          'Keep track of promotional activities and follow-ups.',
-          'Support clear communication with collaborators and stakeholders.',
-          'Organise artist information, press materials, and release details.',
+          'Music distribution to major streaming platforms.',
+          'Album artwork, promotional banners and graphic design.',
+          'Artist social media setup and management.',
+          'Music advertising and promotional campaigns.',
+          'Music video promotion and YouTube/Vevo distribution assistance.',
+          'Playlist pitching and placement submissions.',
+          'Lyrics submission and synchronisation.',
+          'Artist Linktree and smart music link setup.',
+          'Artist EPK creation and professional branding.',
+          'General artist management and career development.',
         ],
-      },
-      {
-        id: 'promotion-channels',
-        title: 'Music promotion channels',
-        icon: MessagesSquare,
-        items: [
-          'Social media content planning and posting support.',
-          'Artist profile and release page updates.',
-          'Outreach to relevant blogs, playlists, and online music communities.',
-          'Basic performance tracking and reporting.',
-        ],
-      },
-      {
-        id: 'deliverables',
-        title: 'What you receive',
-        icon: Package,
-        items: [
-          'A clear promotional plan for your release or artist profile.',
-          'Ready-to-use captions, announcements, and promotional copy.',
-          'A shared schedule of tasks and follow-ups.',
-          'Summary updates so you can see what has been done.',
-        ],
-      },
-      {
-        id: 'requirements',
-        title: 'Information to share',
-        icon: FileText,
-        body: 'Share your artist name, genre, release links, target audience, preferred platforms, and any deadlines. If you already have artwork, press information, or a content calendar, send those too.',
-      },
-      {
-        id: 'timeframe',
-        title: 'Delivery timeframe',
-        icon: Clock,
-        body: 'Timelines depend on the scope of work and release schedule. Share your deadline and I’ll confirm a practical delivery plan before starting.',
       },
     ],
-    packages: [],
+    pricingTitle: 'MANAGEMENT PACKAGES & PRICING',
+    packages: [
+      {
+        name: 'BASIC MANAGEMENT SUPPORT',
+        price: '₦35,000/month | ₦10,000/week',
+        delivery: 'Monthly or weekly support',
+        features: [
+          'Music distribution and release setup.',
+          'Artist social media account setup.',
+          'Music upload and publishing assistance.',
+          'Basic release coordination.',
+        ],
+        note: 'Artists provide their own artwork, photographs, banners and promotional materials. Design and active social media management are not included.',
+      },
+      {
+        name: 'MID-LEVEL ARTIST MANAGEMENT',
+        price: '₦85,000/month | ₦24,000/week',
+        delivery: 'Monthly or weekly support',
+        features: [
+          'Everything in Basic.',
+          'Album and single artwork design.',
+          'Promotional banners and graphics.',
+          'Social media management and content planning.',
+          'Paid advertising campaign management.',
+          'Lyrics submission and synchronisation.',
+          'Linktree and smart music link setup.',
+          'Music release promotion.',
+        ],
+      },
+      {
+        name: 'PREMIUM / FULL-SERVICE ARTIST MANAGEMENT',
+        price: '₦150,000+/month | ₦40,000/week',
+        delivery: 'Monthly or weekly support',
+        features: [
+          'Everything in Mid-Level.',
+          'Full Artist EPK creation and professional biography writing.',
+          'Spotify for Artists setup and profile optimisation.',
+          'Playlist pitching and placement submissions.',
+          'Music video distribution and promotion.',
+          'YouTube and Vevo distribution assistance.',
+          'Strategic career planning and professional guidance.',
+          'Business development and partnership opportunities.',
+          'Performance and booking opportunities.',
+          'Comprehensive artist branding and career coordination.',
+          'Ongoing management and strategic support.',
+        ],
+      },
+    ],
+    pricingNote:
+      'Revenue Sharing: Mid-Level and Premium packages include an agreed revenue-sharing arrangement once the artist begins generating income from their music, subject to the management contract.',
+    afterPricingSections: [
+      {
+        id: 'important-terms',
+        title: 'IMPORTANT TERMS',
+        icon: FileText,
+        items: [
+          'Advertising: Advertising budgets and promotional expenditure are the responsibility of the artist. Management fees cover my professional services, not advertising costs.',
+          'Contract: A formal management agreement will be prepared and signed by both parties before work commences.',
+          'Introductory Pricing: Current prices are discounted introductory rates and are subject to review as workload and service requirements increase.',
+          'Third-Party Services: Playlist placements, platform approvals and promotional results are not guaranteed.',
+        ],
+      },
+      {
+        id: 'lets-build',
+        title: "LET'S BUILD YOUR MUSIC CAREER!",
+        icon: MessagesSquare,
+        body: 'You focus on creating great music while I help handle the distribution, branding, promotion and business side of your career. Send me a message today to discuss your management package and get started!',
+      },
+    ],
     faqs: [
       {
-        question: 'What kind of artists do you work with?',
+        question: 'How often can I pay for management support?',
         answer:
-          'I support independent artists, singers, rappers, producers, and other music creators who need help staying organised and promoting their work online.',
+          'Support is available at monthly and weekly rates: Basic at ₦35,000/month or ₦10,000/week, Mid-Level at ₦85,000/month or ₦24,000/week, and Premium at ₦150,000+/month or ₦40,000/week.',
       },
       {
-        question: 'Do you guarantee streams or playlist placements?',
+        question: 'Are advertising costs included in the management fee?',
         answer:
-          'No. I focus on practical promotional work and visibility support. Results depend on the music, the audience, and activity across the platforms involved.',
+          'No. Advertising budgets and promotional expenditure are the responsibility of the artist. Management fees cover my professional services, not advertising costs.',
       },
       {
-        question: 'Can you help with both management and promotion?',
-        answer:
-          'Yes. Support can focus on one area or combine release coordination, day-to-day organisation, and promotion.',
+        question: 'Is a management agreement required?',
+        answer: 'Yes. A formal management agreement will be prepared and signed by both parties before work commences.',
       },
       {
-        question: 'What do you need to get started?',
+        question: 'Are these prices fixed?',
         answer:
-          'Send your artist name, genre, links to your music and profiles, release dates, target audience, and any materials you already have.',
+          'No. Current prices are discounted introductory rates and are subject to review as workload and service requirements increase.',
+      },
+      {
+        question: 'Are playlist placements or promotional results guaranteed?',
+        answer: 'No. Playlist placements, platform approvals and promotional results are not guaranteed.',
       },
     ],
   },

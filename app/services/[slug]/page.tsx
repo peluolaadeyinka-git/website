@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: Params) {
 
           <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24">
             <SectionTitle id="pricing-title" icon={Wallet}>
-              Pricing and packages
+              {service.pricingTitle ?? 'Pricing and packages'}
             </SectionTitle>
             {service.packages.length > 0 ? (
               <ul className="mt-6 grid gap-5 md:grid-cols-3">
@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: Params) {
                       <Clock className="size-3.5" aria-hidden="true" />
                       {pkg.delivery}
                     </p>
-                    <ul className="mt-6 mb-8 flex flex-col gap-2.5 text-sm">
+                    <ul className={cn('mt-6 flex flex-col gap-2.5 text-sm', pkg.note ? 'mb-4' : 'mb-8')}>
                       {pkg.features.map((f) => (
                         <li key={f} className="flex items-start gap-2">
                           <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
@@ -129,6 +129,12 @@ export default async function ServicePage({ params }: Params) {
                         </li>
                       ))}
                     </ul>
+                    {pkg.note ? (
+                      <p className="mb-8 flex items-start gap-2 rounded-xl bg-muted/60 p-3 text-xs leading-relaxed text-muted-foreground">
+                        <FileText className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                        {pkg.note}
+                      </p>
+                    ) : null}
                     <CtaLink href={hireHref} variant={pkg.featured ? 'primary' : 'outline'} className="mt-auto w-full">
                       Choose {pkg.name}
                     </CtaLink>
@@ -148,7 +154,17 @@ export default async function ServicePage({ params }: Params) {
                 </CtaLink>
               </div>
             )}
+            {service.pricingNote ? (
+              <p className="mt-5 flex items-start gap-2 rounded-2xl border border-dashed bg-muted/40 px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+                <FileText className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                {service.pricingNote}
+              </p>
+            ) : null}
           </section>
+
+          {service.afterPricingSections?.map((section) => (
+            <DetailSection key={section.id} section={section} />
+          ))}
 
           <section aria-labelledby="faq">
             <SectionTitle id="faq" icon={CircleHelp}>
