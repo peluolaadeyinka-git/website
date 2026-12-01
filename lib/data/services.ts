@@ -7,13 +7,12 @@ import {
   FileText,
   Headset,
   ListChecks,
+  Megaphone,
   MessagesSquare,
   Microscope,
   Package,
   ScrollText,
 } from 'lucide-react'
-import { DigitalMarketingIcon } from '@/components/icons/digital-marketing-icon'
-
 export type ServicePackage = {
   name: string
   price: string
@@ -170,7 +169,7 @@ export const services: Service[] = [
     title: 'ARTIST MANAGEMENT & MUSIC PROMOTION SERVICES',
     inquiryLabel: 'Artist Management & Music Promotion Services',
     category: 'Digital Marketing and Promotion',
-    icon: DigitalMarketingIcon,
+    icon: Megaphone,
     iconSize: 'size-7',
     image: '/images/services/artist-management-service-card-1376x768.png',
     shortDescription:
