@@ -141,6 +141,90 @@ export const services: Service[] = [
     packages: [],
     faqs: [],
   },
+  {
+    slug: 'artist-management-music-promotion-services',
+    title: 'ARTIST MANAGEMENT & MUSIC PROMOTION SERVICES',
+    inquiryLabel: 'Artist Management & Music Promotion Services',
+    category: 'Digital Marketing and Promotion',
+    icon: MessagesSquare,
+    image: '/images/services/digital-marketing-strategy.png',
+    shortDescription:
+      'Practical artist management and music promotion support to help musicians and creators present their work professionally, reach the right audience, and stay organised across digital channels.',
+    overview: [
+      'I help artists and music creators manage the work around their music while promoting their releases to relevant online audiences. This includes coordinating release tasks, organising promotional content, and supporting communication across digital and streaming platforms.',
+      'Every artist and release is different. I take time to understand your goals, audience, and available materials, then put together a practical approach that fits your schedule and budget.',
+    ],
+    sections: [
+      {
+        id: 'artist-management',
+        title: 'Artist management support',
+        icon: CalendarClock,
+        items: [
+          'Plan and coordinate release tasks and deadlines.',
+          'Keep track of promotional activities and follow-ups.',
+          'Support clear communication with collaborators and stakeholders.',
+          'Organise artist information, press materials, and release details.',
+        ],
+      },
+      {
+        id: 'promotion-channels',
+        title: 'Music promotion channels',
+        icon: MessagesSquare,
+        items: [
+          'Social media content planning and posting support.',
+          'Artist profile and release page updates.',
+          'Outreach to relevant blogs, playlists, and online music communities.',
+          'Basic performance tracking and reporting.',
+        ],
+      },
+      {
+        id: 'deliverables',
+        title: 'What you receive',
+        icon: Package,
+        items: [
+          'A clear promotional plan for your release or artist profile.',
+          'Ready-to-use captions, announcements, and promotional copy.',
+          'A shared schedule of tasks and follow-ups.',
+          'Summary updates so you can see what has been done.',
+        ],
+      },
+      {
+        id: 'requirements',
+        title: 'Information to share',
+        icon: FileText,
+        body: 'Share your artist name, genre, release links, target audience, preferred platforms, and any deadlines. If you already have artwork, press information, or a content calendar, send those too.',
+      },
+      {
+        id: 'timeframe',
+        title: 'Delivery timeframe',
+        icon: Clock,
+        body: 'Timelines depend on the scope of work and release schedule. Share your deadline and I’ll confirm a practical delivery plan before starting.',
+      },
+    ],
+    packages: [],
+    faqs: [
+      {
+        question: 'What kind of artists do you work with?',
+        answer:
+          'I support independent artists, singers, rappers, producers, and other music creators who need help staying organised and promoting their work online.',
+      },
+      {
+        question: 'Do you guarantee streams or playlist placements?',
+        answer:
+          'No. I focus on practical promotional work and visibility support. Results depend on the music, the audience, and activity across the platforms involved.',
+      },
+      {
+        question: 'Can you help with both management and promotion?',
+        answer:
+          'Yes. Support can focus on one area or combine release coordination, day-to-day organisation, and promotion.',
+      },
+      {
+        question: 'What do you need to get started?',
+        answer:
+          'Send your artist name, genre, links to your music and profiles, release dates, target audience, and any materials you already have.',
+      },
+    ],
+  },
 ]
 
 export function getServiceBySlug(slug: string) {
