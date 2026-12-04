@@ -44,7 +44,7 @@ export function PageHero({
 
         <div className="animate-in fade-in slide-in-from-bottom-4 mt-8 max-w-3xl duration-700">
           <p className="font-mono text-xs font-medium tracking-widest text-blue-300 uppercase">{eyebrow}</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance md:text-5xl lg:text-6xl">{title}</h1>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-balance break-words md:text-5xl lg:text-6xl">{title}</h1>
           <p className="mt-5 text-base leading-relaxed text-navy-muted md:text-lg">{description}</p>
           {children ? <div className="mt-8">{children}</div> : null}
         </div>

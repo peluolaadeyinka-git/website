@@ -85,7 +85,7 @@ export default async function ServicePage({ params }: Params) {
       </PageHero>
 
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-12">
-        <div className="flex flex-col gap-14 lg:col-span-8">
+        <div className="flex min-w-0 flex-col gap-14 lg:col-span-8">
           <section aria-labelledby="overview">
             <SectionTitle id="overview" icon={Sparkles}>
               Service overview
@@ -101,7 +101,7 @@ export default async function ServicePage({ params }: Params) {
             <DetailSection key={section.id} section={section} />
           ))}
 
-          <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24">
+          <section id="pricing" aria-labelledby="pricing-title" className="min-w-0 scroll-mt-24">
             <SectionTitle id="pricing-title" icon={Wallet}>
               {service.pricingTitle ?? 'Pricing and packages'}
             </SectionTitle>
@@ -207,7 +207,7 @@ export default async function ServicePage({ params }: Params) {
           <ServiceReviews />
         </div>
 
-        <aside className="lg:col-span-4">
+        <aside className="min-w-0 lg:col-span-4">
           <div className="sticky top-24 rounded-3xl border bg-card p-6 shadow-xl shadow-navy/5">
             <h2 className="font-semibold">Service summary</h2>
             <dl className="mt-5 flex flex-col divide-y text-sm">
@@ -272,7 +272,7 @@ function DetailSection({ section }: { section: ServiceSection }) {
   const isEmpty = !section.body && !hasItems && !hasComparison
 
   return (
-    <section id={section.id} aria-labelledby={titleId} className="scroll-mt-24">
+    <section id={section.id} aria-labelledby={titleId} className="min-w-0 scroll-mt-24">
       <SectionTitle id={titleId} icon={section.icon}>
         {section.title}
       </SectionTitle>
@@ -291,7 +291,7 @@ function DetailSection({ section }: { section: ServiceSection }) {
         </ul>
       ) : null}
       {hasComparison ? (
-        <div className="mt-8 overflow-x-auto rounded-3xl border bg-card">
+        <div className="mt-8 max-w-full overflow-x-auto rounded-3xl border bg-card">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
             <caption className="sr-only">Service comparison by package</caption>
             <thead>
