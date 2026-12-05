@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { CircleCheck, Mail, MessageCircle } from 'lucide-react'
+import { ArrowRight, CircleCheck, Mail, MessageCircle } from 'lucide-react'
 import { services } from '@/lib/data/services'
 import { emailLink, siteConfig, whatsappLink } from '@/lib/site-config'
 import { Label } from '@/components/ui/label'
@@ -41,6 +41,7 @@ function composeMessage(v: InquiryFields) {
 export function ContactForm() {
   const searchParams = useSearchParams()
   const formRef = useRef<HTMLFormElement>(null)
+  const [ready, setReady] = useState(false)
   const serviceSlug = searchParams.get('service')
   const preselected = services.find((s) => s.slug === serviceSlug)?.inquiryLabel ?? ''
   const serviceOptions = Array.from(
@@ -72,11 +73,17 @@ export function ContactForm() {
     if (whatsapp) window.open(whatsapp, '_blank', 'noopener,noreferrer')
   }
 
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!formRef.current?.reportValidity()) return
+    setReady(true)
+  }
+
   return (
     <form
       ref={formRef}
       className="flex flex-col gap-5"
-      onSubmit={(event) => event.preventDefault()}
+      onSubmit={handleSubmit}
     >
       {preselected ? (
         <p className="flex items-center gap-2 rounded-xl border border-primary/20 bg-accent px-4 py-3 text-sm text-accent-foreground">
@@ -132,28 +139,38 @@ export function ContactForm() {
         />
       </Field>
 
-      <div className="flex flex-wrap gap-3">
-        {siteConfig.email ? (
-          <button
-            type="button"
-            onClick={handleEmail}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-navy px-7 font-medium text-white shadow-lg shadow-navy/15 transition-all hover:-translate-y-0.5 hover:bg-navy/90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-          >
-            <Mail className="size-4" aria-hidden="true" />
-            Send via Email
-          </button>
-        ) : null}
-        {siteConfig.whatsappNumber ? (
-          <button
-            type="button"
-            onClick={handleWhatsApp}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-600 px-7 font-medium text-white shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-700 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-          >
-            <MessageCircle className="size-4" aria-hidden="true" />
-            Send via WhatsApp
-          </button>
-        ) : null}
-      </div>
+      {!ready ? (
+        <button
+          type="submit"
+          className="group inline-flex h-12 items-center justify-center gap-2 self-start rounded-full bg-primary px-7 font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        >
+          Submit Inquiry
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        </button>
+      ) : (
+        <div className="flex flex-wrap gap-3">
+          {siteConfig.email ? (
+            <button
+              type="button"
+              onClick={handleEmail}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-navy px-7 font-medium text-white shadow-lg shadow-navy/15 transition-all hover:-translate-y-0.5 hover:bg-navy/90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              <Mail className="size-4" aria-hidden="true" />
+              Send via Email
+            </button>
+          ) : null}
+          {siteConfig.whatsappNumber ? (
+            <button
+              type="button"
+              onClick={handleWhatsApp}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-600 px-7 font-medium text-white shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-700 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" />
+              Send via WhatsApp
+            </button>
+          ) : null}
+        </div>
+      )}
     </form>
   )
 }
