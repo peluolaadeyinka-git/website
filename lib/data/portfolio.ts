@@ -155,12 +155,6 @@ export const portfolioGroups: PortfolioGroup[] = [
     ],
   },
   {
-    category: 'Customer Support',
-    title: 'Customer Support',
-    description: 'Support workflows, response examples, and related documents.',
-    samples: [],
-  },
-  {
     category: 'Digital Marketing and Promotion',
     title: 'Digital Marketing and Promotion',
     description: 'Artist management and music promotion samples, plus other digital visibility work.',
