@@ -161,14 +161,12 @@ export function ContactForm() {
 function Field({
   id,
   label,
-  error,
   required,
   optional,
   children,
 }: {
   id: string
   label: string
-  error?: string
   required?: boolean
   optional?: boolean
   children: React.ReactNode
@@ -181,9 +179,6 @@ function Field({
         {optional ? <span className="font-normal text-muted-foreground">(optional)</span> : null}
       </Label>
       {children}
-      <p id={`${id}-error`} className={cn('text-xs text-destructive', !error && 'sr-only')}>
-        {error}
-      </p>
     </div>
   )
 }
