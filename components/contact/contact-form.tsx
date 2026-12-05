@@ -149,7 +149,7 @@ export function ContactForm() {
         </button>
       ) : (
         <div className="flex flex-wrap gap-3">
-          {siteConfig.email ? (
+          {siteConfig.contact.email ? (
             <button
               type="button"
               onClick={handleEmail}
@@ -159,7 +159,7 @@ export function ContactForm() {
               Send via Email
             </button>
           ) : null}
-          {siteConfig.whatsappNumber ? (
+          {siteConfig.contact.whatsapp ? (
             <button
               type="button"
               onClick={handleWhatsApp}
