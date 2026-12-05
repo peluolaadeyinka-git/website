@@ -1,14 +1,21 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useRef } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { AlertTriangle, ArrowRight, CircleCheck, Loader2, Mail, MessageCircle } from 'lucide-react'
-import { submitInquiry, type InquiryFields, type InquiryState } from '@/lib/actions/inquiry'
+import { CircleCheck, Mail, MessageCircle } from 'lucide-react'
 import { services } from '@/lib/data/services'
 import { emailLink, siteConfig, whatsappLink } from '@/lib/site-config'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { cn } from '@/lib/utils'
+
+type InquiryFields = {
+  name: string
+  email: string
+  phone: string
+  service: string
+  budget: string
+  message: string
+}
 
 const fieldClass =
   'h-12 w-full min-w-0 rounded-xl border border-input bg-background px-4 text-base outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm'
@@ -33,23 +40,43 @@ function composeMessage(v: InquiryFields) {
 
 export function ContactForm() {
   const searchParams = useSearchParams()
+  const formRef = useRef<HTMLFormElement>(null)
   const serviceSlug = searchParams.get('service')
   const preselected = services.find((s) => s.slug === serviceSlug)?.inquiryLabel ?? ''
   const serviceOptions = Array.from(
     new Set([...services.map((s) => s.inquiryLabel), ...siteConfig.extraInquiryOptions]),
   )
 
-  const [state, formAction, pending] = useActionState<InquiryState, FormData>(submitInquiry, { status: 'idle' })
+  function getValues(): InquiryFields {
+    const form = formRef.current
+    const data = form ? new FormData(form) : null
+    return {
+      name: String(data?.get('name') ?? ''),
+      email: String(data?.get('email') ?? ''),
+      phone: String(data?.get('phone') ?? ''),
+      service: String(data?.get('service') ?? preselected),
+      budget: String(data?.get('budget') ?? ''),
+      message: String(data?.get('message') ?? ''),
+    }
+  }
 
-  const values = state.status === 'error' || state.status === 'not_connected' ? state.values : undefined
-  const errors = state.status === 'error' ? state.errors : {}
+  function handleEmail() {
+    const values = getValues()
+    const mail = emailLink(`Project inquiry: ${values.service || 'General inquiry'}`, composeMessage(values))
+    if (mail) window.location.href = mail
+  }
+
+  function handleWhatsApp() {
+    const values = getValues()
+    const whatsapp = whatsappLink(composeMessage(values))
+    if (whatsapp) window.open(whatsapp, '_blank', 'noopener,noreferrer')
+  }
 
   return (
     <form
-      action={formAction}
-      noValidate
+      ref={formRef}
       className="flex flex-col gap-5"
-      key={`${preselected}:${values ? JSON.stringify(values) : ''}`}
+      onSubmit={(event) => event.preventDefault()}
     >
       {preselected ? (
         <p className="flex items-center gap-2 rounded-xl border border-primary/20 bg-accent px-4 py-3 text-sm text-accent-foreground">
@@ -59,20 +86,20 @@ export function ContactForm() {
       ) : null}
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="name" label="Full name" error={errors.name} required>
-          <input id="name" name="name" autoComplete="name" placeholder="Jane Doe" defaultValue={values?.name} aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} className={fieldClass} required />
+        <Field id="name" label="Full name" required>
+          <input id="name" name="name" autoComplete="name" placeholder="Jane Doe" className={fieldClass} required />
         </Field>
-        <Field id="email" label="Email address" error={errors.email} required>
-          <input id="email" name="email" type="email" autoComplete="email" placeholder="jane@company.com" defaultValue={values?.email} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} className={fieldClass} required />
+        <Field id="email" label="Email address" required>
+          <input id="email" name="email" type="email" autoComplete="email" placeholder="jane@company.com" className={fieldClass} required />
         </Field>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="phone" label="Phone number" optional>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 0000" defaultValue={values?.phone} className={fieldClass} />
+          <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+1 555 000 0000" className={fieldClass} />
         </Field>
         <Field id="budget" label="Project budget" optional>
-          <select id="budget" name="budget" defaultValue={values?.budget ?? ''} className={selectClass}>
+          <select id="budget" name="budget" defaultValue="" className={selectClass}>
             <option value="">Select a range</option>
             {siteConfig.budgets.map((b) => (
               <option key={b} value={b}>
@@ -83,16 +110,8 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <Field id="service" label="Service of interest" error={errors.service} required>
-        <select
-          id="service"
-          name="service"
-          defaultValue={values?.service ?? preselected}
-          aria-invalid={!!errors.service}
-          aria-describedby={errors.service ? 'service-error' : undefined}
-          className={selectClass}
-          required
-        >
+      <Field id="service" label="Service of interest" required>
+        <select id="service" name="service" defaultValue={preselected} className={selectClass} required>
           <option value="">Choose a service</option>
           {serviceOptions.map((option) => (
             <option key={option} value={option}>
@@ -102,87 +121,37 @@ export function ContactForm() {
         </select>
       </Field>
 
-      <Field id="message" label="Project requirements" error={errors.message} required>
+      <Field id="message" label="Project requirements" required>
         <Textarea
           id="message"
           name="message"
           rows={5}
           placeholder="Describe your project, requirements, and timeline so I can prepare a quote…"
-          defaultValue={values?.message}
-          aria-invalid={!!errors.message}
-          aria-describedby={errors.message ? 'message-error' : undefined}
           className="min-h-36 rounded-xl bg-background px-4 py-3 text-base md:text-sm"
           required
         />
       </Field>
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 font-medium text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-70"
-      >
-        {pending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
-        {pending ? 'Submitting…' : 'Submit Inquiry'}
-        {!pending ? <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" /> : null}
-      </button>
-
-      <div aria-live="polite">
-        {state.status === 'not_connected' ? (
-          <div className="rounded-2xl border border-amber-300/60 bg-amber-50 p-5 text-sm text-amber-950">
-            <p className="flex items-start gap-2 font-semibold">
-              <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              Your inquiry has not been sent yet.
-            </p>
-            {(() => {
-              const message = composeMessage(state.values)
-              const mail = emailLink(`Project inquiry: ${state.values.service}`, message)
-              const whatsapp = whatsappLink(message)
-              if (!mail && !whatsapp) {
-                return (
-                  <p className="mt-1.5 pl-6 leading-relaxed">
-                    Online form delivery isn&apos;t connected yet, and direct contact details will be added soon.
-                    Please check back shortly — thank you for your patience.
-                  </p>
-                )
-              }
-              return (
-                <>
-                  <p className="mt-1.5 pl-6 leading-relaxed">
-                    Online form delivery isn&apos;t connected yet. Your details are ready — send them directly using
-                    one of the options below.
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2 pl-6">
-                    {mail ? (
-                      <a
-                        href={mail}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 font-medium text-white transition-colors hover:bg-navy/90"
-                      >
-                        <Mail className="size-4" aria-hidden="true" />
-                        Send via Email
-                      </a>
-                    ) : null}
-                    {whatsapp ? (
-                      <a
-                        href={whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 font-medium text-white transition-colors hover:bg-emerald-700"
-                      >
-                        <MessageCircle className="size-4" aria-hidden="true" />
-                        Send via WhatsApp
-                      </a>
-                    ) : null}
-                  </div>
-                </>
-              )
-            })()}
-          </div>
+      <div className="flex flex-wrap gap-3">
+        {siteConfig.email ? (
+          <button
+            type="button"
+            onClick={handleEmail}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-navy px-7 font-medium text-white shadow-lg shadow-navy/15 transition-all hover:-translate-y-0.5 hover:bg-navy/90 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            <Mail className="size-4" aria-hidden="true" />
+            Send via Email
+          </button>
         ) : null}
-        {state.status === 'success' ? (
-          <p className="flex items-center gap-2 rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900">
-            <CircleCheck className="size-4" aria-hidden="true" />
-            Thanks! Your inquiry was sent. I&apos;ll get back to you soon.
-          </p>
+        {siteConfig.whatsappNumber ? (
+          <button
+            type="button"
+            onClick={handleWhatsApp}
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-emerald-600 px-7 font-medium text-white shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-700 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            <MessageCircle className="size-4" aria-hidden="true" />
+            Send via WhatsApp
+          </button>
         ) : null}
       </div>
     </form>
