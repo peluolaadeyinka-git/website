@@ -154,10 +154,4 @@ export const portfolioGroups: PortfolioGroup[] = [
       },
     ],
   },
-  {
-    category: 'Digital Marketing and Promotion',
-    title: 'Digital Marketing and Promotion',
-    description: 'Artist management and music promotion samples, plus other digital visibility work.',
-    samples: [],
-  },
 ]
